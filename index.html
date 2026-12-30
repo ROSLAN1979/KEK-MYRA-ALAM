@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapur Manis Myra — Kek &amp; Kuih Tradisional Buatan Rumah | Myra Alam, Puncak Alam</title>
+    <!-- Muatkan Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fon Google mudah dibaca: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        skyBg: '#E3F2FD',
+                        skySoft: '#D4ECFA',
+                        skyBorder: '#BBDEFB',
+                        ink: '#1E293B',
+                        muted: '#475569',
+                        waGreen: '#16A34A',
+                        waHover: '#15803D',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #E3F2FD;
+            color: #1E293B;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Animasi lembut untuk modal dan notifikasi */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeInUp 0.25s ease-out forwards;
+        }
+        /* Sembunyikan bar skrol melintang pada tab kategori di telefon */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-skyBg text-ink pb-24 md:pb-8">
+
+    <!-- ===================== HEADER / NAVIGASI ===================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-skyBorder shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Logo / Nama Kedai -->
+            <a href="#utama" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-skySoft border border-skyBorder flex items-center justify-center text-lg shadow-sm">
+                    🧁
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-extrabold text-base sm:text-lg text-ink tracking-tight">Dapur Manis Myra</span>
+                    <span class="block text-[11px] font-semibold text-sky-700">Myra Alam &bull; Puncak Alam</span>
+                </div>
+            </a>
+
+            <!-- Pautan Navigasi Pantas (Desktop) -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                <a href="#menu" class="hover:text-sky-700 transition-colors">Menu &amp; Harga</a>
+                <a href="#cara-tempah" class="hover:text-sky-700 transition-colors">Cara Tempah</a>
+                <a href="#kawasan" class="hover:text-sky-700 transition-colors">Kawasan</a>
+            </nav>
+
+            <!-- Butang Troli / Tempah -->
+            <button type="button" onclick="openOrderModal()" class="flex items-center gap-2 bg-waGreen hover:bg-waHover active:scale-95 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-sm transition-all cursor-pointer">
+                <span>Tempah</span>
+                <span id="headerCartBadge" class="hidden bg-white text-waGreen text-[11px] font-extrabold px-1.5 py-0.5 rounded-full leading-none">0</span>
+            </button>
+        </div>
+
+        <!-- Bar Pautan Pantas Telefon -->
+        <div class="md:hidden border-t border-sky-100 bg-sky-50/70 px-4 py-2 flex items-center justify-around text-xs font-bold text-slate-700">
+            <a href="#menu" class="py-1 px-2 hover:text-sky-700">Menu</a>
+            <a href="#cara-tempah" class="py-1 px-2 hover:text-sky-700">Cara Tempah</a>
+            <a href="#kawasan" class="py-1 px-2 hover:text-sky-700">Kawasan</a>
+            <button type="button" onclick="openOrderModal()" class="py-1 px-2 text-waGreen">Semak Troli</button>
+        </div>
+    </header>
+
+    <!-- ===================== HERO SECTION (GAYA REKA BENTUK A) ===================== -->
+    <section id="utama" class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8">
+        <div class="bg-skySoft border border-skyBorder rounded-[2rem] overflow-hidden shadow-md">
+            <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-6 p-6 sm:p-10">
+                <!-- Kandungan Teks Hero -->
+                <div class="md:col-span-7 text-center md:text-left order-2 md:order-1">
+                    <span class="inline-flex items-center gap-1.5 bg-white text-sky-800 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm mb-4">
+                        <span class="w-2 h-2 rounded-full bg-waGreen"></span>
+                        Disediakan Segar Dari Dapur Myra Alam
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-ink leading-[1.16] tracking-tight mb-4">
+                        Kek &amp; Kuih Tradisional Buatan Rumah di Myra Alam
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed max-w-xl mx-auto md:mx-0 mb-6">
+                        Tempahan segar setiap hari untuk majlis hari jadi, kenduri, jamuan pejabat dan minum petang keluarga sekitar <strong>Puncak Alam, Selangor</strong>.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3">
+                        <button type="button" onclick="openOrderModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-waGreen hover:bg-waHover active:scale-95 text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-lg shadow-green-600/20 transition-all cursor-pointer">
+                            <!-- Ikon WhatsApp SVG -->
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.625.846 5.059 2.284 7.033l-1.491 5.442 5.565-1.459c1.908 1.236 4.18 1.984 6.642 1.984 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+                            </svg>
+                            <span>Tempah melalui WhatsApp</span>
+                        </button>
+                        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center bg-white hover:bg-sky-50 text-ink font-bold text-sm sm:text-base px-6 py-3.5 rounded-2xl border border-skyBorder shadow-sm transition-all">
+                            Lihat Menu &amp; Harga
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Gambar Sebenar Hero -->
+                <div class="md:col-span-5 order-1 md:order-2">
+                    <div class="relative rounded-3xl overflow-hidden shadow-lg border-4 border-white aspect-[4/3] sm:aspect-square bg-white">
+                        <img
+                            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80"
+                            alt="Kek coklat moist buatan rumah yang segar dan menyelerakan"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23D4ECFA%22/%3E%3Ctext x=%2250%25%22 y=%2245%25%22 font-size=%22110%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22%3E%F0%9F%8E%82%3C/text%3E%3Ctext x=%2250%25%22 y=%2264%25%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22bold%22 fill=%22%231E293B%22 text-anchor=%22middle%22%3EDapur Manis Myra%3C/text%3E%3C/svg%3E';"
+                        >
+                        <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm rounded-2xl px-3.5 py-2.5 shadow-sm flex items-center justify-between">
+                            <div>
+                                <p class="text-[11px] font-bold text-sky-700 uppercase tracking-wide">Paling Laris</p>
+                                <p class="text-xs sm:text-sm font-extrabold text-ink">Kek Coklat Moist &amp; Seri Muka</p>
+                            </div>
+                            <span class="bg-skySoft text-sky-800 text-xs font-extrabold px-2.5 py-1 rounded-full">100% Halal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== MENU & HARGA ===================== -->
+    <section id="menu" class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700">Menu Pilihan</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1">Menu &amp; Harga</h2>
+                <p class="text-sm text-muted mt-1">Tekan <strong>+ Tambah</strong> pada mana-mana menu untuk masukkan ke senarai tempahan anda.</p>
+            </div>
+
+            <!-- Penapis Kategori -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Penapis kategori menu">
+                <button type="button" onclick="filterMenu('semua')" data-cat="semua" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-ink text-white shadow-sm transition-all cursor-pointer">
+                    Semua
+                </button>
+                <button type="button" onclick="filterMenu('kek')" data-cat="kek" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-skyBorder hover:bg-sky-50 transition-all cursor-pointer">
+                    Kek
+                </button>
+                <button type="button" onclick="filterMenu('kuih')" data-cat="kuih" class="filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-skyBorder hover:bg-sky-50 transition-all cursor-pointer">
+                    Kuih Tradisional
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid Kad Menu (Dijana secara dinamik oleh JavaScript) -->
+        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Kad menu akan dimasukkan di sini -->
+        </div>
+    </section>
+
+    <!-- ===================== CARA TEMPAH (3 LANGKAH) ===================== -->
+    <section id="cara-tempah" class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700">Mudah &amp; Cepat</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1">Cara Tempah dalam 3 Langkah</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Langkah 1 -->
+            <div class="bg-white border border-skyBorder rounded-3xl p-6 shadow-sm flex md:flex-col items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-skySoft text-sky-900 font-extrabold text-lg flex items-center justify-center shrink-0">
+                    1
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-base text-ink mb-1.5">Pilih Menu &amp; Tarikh</h3>
+                    <p class="text-sm text-muted leading-relaxed">Pilih kek atau kuih tradisional pilihan anda serta tetapkan tarikh majlis (sekurang-kurangnya 3 hari lebih awal).</p>
+                </div>
+            </div>
+
+            <!-- Langkah 2 -->
+            <div class="bg-white border border-skyBorder rounded-3xl p-6 shadow-sm flex md:flex-col items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-skySoft text-sky-900 font-extrabold text-lg flex items-center justify-center shrink-0">
+                    2
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-base text-ink mb-1.5">WhatsApp &amp; Deposit 50%</h3>
+                    <p class="text-sm text-muted leading-relaxed">Tekan <strong>"Tempah melalui WhatsApp"</strong> untuk hantar senarai pesanan terus dan sahkan deposit 50%.</p>
+                </div>
+            </div>
+
+            <!-- Langkah 3 -->
+            <div class="bg-white border border-skyBorder rounded-3xl p-6 shadow-sm flex md:flex-col items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-skySoft text-sky-900 font-extrabold text-lg flex items-center justify-center shrink-0">
+                    3
+                </div>
+                <div>
+                    <h3 class="font-extrabold text-base text-ink mb-1.5">Ambil atau Penghantaran</h3>
+                    <p class="text-sm text-muted leading-relaxed">Ambil sendiri di <strong>Myra Alam</strong> atau kami hantar terus ke rumah anda di sekitar Puncak Alam.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== KAWASAN PENGHANTARAN ===================== -->
+    <section id="kawasan" class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16">
+        <div class="bg-white border border-skyBorder rounded-[2rem] p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="md:max-w-sm">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700">Liputan Penghantaran</span>
+                    <h2 class="text-2xl font-extrabold text-ink tracking-tight mt-1 mb-2">Kawasan Penghantaran</h2>
+                    <p class="text-sm text-muted leading-relaxed">
+                        Penghantaran terus dari dapur kami di <strong>Myra Alam</strong> ke kawasan berdekatan. Cas penghantaran yang rendah mengikut jarak.
+                    </p>
+                </div>
+
+                <div class="flex-1 flex flex-wrap gap-2.5">
+                    <span class="inline-flex items-center gap-1.5 bg-green-50 border border-green-200 text-green-800 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full">
+                        📍 Myra Alam (Percuma / Utama)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 bg-skyBg border border-skyBorder text-ink text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full">
+                        📍 Bandar Puncak Alam
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 bg-skyBg border border-skyBorder text-ink text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full">
+                        📍 Hillpark
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 bg-skyBg border border-skyBorder text-ink text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full">
+                        📍 Eco Grandeur
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 bg-skyBg border border-skyBorder text-ink text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full">
+                        📍 Saujana Utama
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 bg-skyBg border border-skyBorder text-ink text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full">
+                        📍 Bandar Seri Coalfields
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-8">
+        <div class="bg-slate-900 text-slate-200 rounded-[2rem] p-7 sm:p-9 shadow-md">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+                <div>
+                    <h3 class="text-lg font-extrabold text-white mb-2">Dapur Manis Myra</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Kek dan kuih tradisional Melayu buatan rumah yang bersih, segar dan lazat di Puncak Alam.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-2">Lokasi &amp; Waktu Operasi</h4>
+                    <p class="text-sm text-slate-200">Myra Alam, 42300 Puncak Alam, Selangor</p>
+                    <p class="text-sm text-slate-300 mt-1">Selasa – Ahad: 9.00 pagi – 6.00 petang</p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-2">Nota Tempahan</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Sila buat tempahan sekurang-kurangnya <strong class="text-white">3 hari lebih awal</strong> untuk memastikan slot tersedia.
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-slate-700/70 mt-6 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                <p>&copy; 2026 Dapur Manis Myra. Hak cipta terpelihara.</p>
+                <p>Tempahan pantas melalui WhatsApp</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================== BAR TROLI TERAPUNG (STICKY BOTTOM BAR) ===================== -->
+    <div id="floatingCartBar" class="fixed bottom-0 left-0 right-0 z-40 px-4 pb-4 pointer-events-none">
+        <div class="max-w-lg mx-auto bg-ink text-white rounded-2xl shadow-2xl border border-slate-700 p-3.5 flex items-center justify-between gap-3 pointer-events-auto">
+            <div class="pl-1">
+                <p class="text-[11px] text-sky-300 font-semibold leading-none mb-1">
+                    <span id="stickyItemCount">0</span> item dipilih
+                </p>
+                <p class="text-base font-extrabold leading-none">
+                    Jumlah: <span id="stickyTotalPrice">RM0</span>
+                </p>
+            </div>
+            <button type="button" onclick="openOrderModal()" class="bg-waGreen hover:bg-waHover active:scale-95 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-xl transition-all cursor-pointer shrink-0">
+                Tempah melalui WhatsApp &rarr;
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================== MODAL BORANG TEMPAHAN & TROLI ===================== -->
+    <div id="orderModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="bg-white w-full max-w-lg rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl max-h-[92vh] flex flex-col overflow-hidden animate-fade-up">
+            <!-- Header Modal -->
+            <div class="px-6 py-4 bg-skySoft border-b border-skyBorder flex items-center justify-between">
+                <div>
+                    <h3 id="modalTitle" class="font-extrabold text-lg text-ink">Borang Tempahan</h3>
+                    <p class="text-xs text-slate-600">Semak senarai pesanan &amp; hantar terus ke WhatsApp</p>
+                </div>
+                <button type="button" onclick="closeOrderModal()" aria-label="Tutup borang tempahan" class="w-9 h-9 rounded-full bg-white text-slate-700 hover:bg-slate-100 flex items-center justify-center font-bold text-lg shadow-sm cursor-pointer">
+                    &times;
+                </button>
+            </div>
+
+            <!-- Kandungan Modal (Boleh Skrol) -->
+            <div class="p-6 overflow-y-auto space-y-5 flex-1">
+                <!-- Senarai Item Dalam Troli -->
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-700 mb-2.5">Senarai Pesanan Anda</h4>
+                    <div id="modalCartList" class="space-y-2.5">
+                        <!-- Item troli akan dijana di sini -->
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-sky-100 flex items-center justify-between">
+                        <span class="text-sm font-bold text-slate-700">Anggaran Jumlah Harga</span>
+                        <span id="modalTotalPrice" class="text-xl font-extrabold text-waGreen">RM0</span>
+                    </div>
+                </div>
+
+                <!-- Borang Butiran Pelanggan -->
+                <form id="orderForm" onsubmit="submitWhatsAppOrder(event)" class="space-y-4">
+                    <div>
+                        <label for="custName" class="block text-xs font-bold text-ink mb-1.5">Nama Penuh <span class="text-red-500">*</span></label>
+                        <input id="custName" type="text" required placeholder="Contoh: Puan Aina" class="w-full px-4 py-3 rounded-xl border border-skyBorder bg-sky-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="eventDate" class="block text-xs font-bold text-ink mb-1.5">Tarikh Majlis <span class="text-red-500">*</span></label>
+                            <input id="eventDate" type="date" required class="w-full px-4 py-3 rounded-xl border border-skyBorder bg-sky-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400">
+                        </div>
+                        <div>
+                            <label for="deliveryMethod" class="block text-xs font-bold text-ink mb-1.5">Pilihan Terima</label>
+                            <select id="deliveryMethod" onchange="toggleDeliveryArea()" class="w-full px-4 py-3 rounded-xl border border-skyBorder bg-sky-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400">
+                                <option value="Hantar ke Rumah">Hantar ke Rumah</option>
+                                <option value="Ambil Sendiri di Myra Alam">Ambil Sendiri di Myra Alam</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="areaFieldWrap">
+                        <label for="deliveryArea" class="block text-xs font-bold text-ink mb-1.5">Kawasan Penghantaran</label>
+                        <select id="deliveryArea" class="w-full px-4 py-3 rounded-xl border border-skyBorder bg-sky-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400">
+                            <option value="Myra Alam (Percuma/Utama)">Myra Alam (Percuma / Utama)</option>
+                            <option value="Bandar Puncak Alam">Bandar Puncak Alam</option>
+                            <option value="Hillpark">Hillpark</option>
+                            <option value="Eco Grandeur">Eco Grandeur</option>
+                            <option value="Saujana Utama">Saujana Utama</option>
+                            <option value="Bandar Seri Coalfields">Bandar Seri Coalfields</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="custNote" class="block text-xs font-bold text-ink mb-1.5">Alamat / Nota Tambahan</label>
+                        <textarea id="custNote" rows="2" placeholder="Contoh: No. rumah, ucapan atas kek atau masa penghantaran..." class="w-full px-4 py-3 rounded-xl border border-skyBorder bg-sky-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400"></textarea>
+                    </div>
+
+                    <!-- Mesej Ralat Ringkas (Ganti alert()) -->
+                    <div id="formErrorBox" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-semibold px-4 py-3 rounded-xl"></div>
+
+                    <button type="submit" class="w-full flex items-center justify-center gap-2 bg-waGreen hover:bg-waHover active:scale-[0.99] text-white font-extrabold text-sm sm:text-base py-3.5 rounded-2xl shadow-lg shadow-green-600/20 transition-all cursor-pointer">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.625.846 5.059 2.284 7.033l-1.491 5.442 5.565-1.459c1.908 1.236 4.18 1.984 6.642 1.984 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+                        </svg>
+                        <span>Tempah melalui WhatsApp</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== JAVASCRIPT INTERAKTIF ===================== -->
+    <script>
+        // Data Menu & Harga Dapur Manis Myra
+        const MENU_ITEMS = [
+            {
+                id: 'kek-coklat-moist',
+                name: 'Kek Coklat Moist',
+                category: 'kek',
+                unit: '1 kg',
+                price: 65,
+                desc: 'Kek coklat lembut dan lembap dengan lapisan ganache pekat yang kaya rasa.',
+                image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80',
+                emoji: '🍫'
+            },
+            {
+                id: 'kek-red-velvet',
+                name: 'Kek Red Velvet',
+                category: 'kek',
+                unit: '1 kg',
+                price: 75,
+                desc: 'Kek baldu merah klasik bersama krim keju masam manis yang seimbang.',
+                image: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=700&q=80',
+                emoji: '🍰'
+            },
+            {
+                id: 'kuih-seri-muka',
+                name: 'Kuih Seri Muka',
+                category: 'kuih',
+                unit: '20 keping',
+                price: 30,
+                desc: 'Lapisan atas pandan wangi berlemak dengan pulut lembut yang padu.',
+                image: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80',
+                emoji: '🍮'
+            },
+            {
+                id: 'kuih-lapis',
+                name: 'Kuih Lapis',
+                category: 'kuih',
+                unit: '20 keping',
+                price: 28,
+                desc: 'Kuih lapis tradisional beraroma santan dengan tekstur kenyal dan manis sederhana.',
+                image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=700&q=80',
+                emoji: 'Layered'
+            },
+            {
+                id: 'onde-onde',
+                name: 'Onde-Onde',
+                category: 'kuih',
+                unit: '15 biji',
+                price: 15,
+                desc: 'Bebola pandan lembut berisi gula Melaka cair, disalut kelapa parut segar.',
+                image: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=700&q=80',
+                emoji: '🍡'
+            },
+            {
+                id: 'donut-gebu',
+                name: 'Donut Gebu',
+                category: 'kuih',
+                unit: '12 biji',
+                price: 24,
+                desc: 'Donut kampung super gebu dan lembut, disalut gula halus yang manis.',
+                image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=700&q=80',
+                emoji: '🍩'
+            }
+        ];
+
+        // Simpan kuantiti troli: { itemId: kuantiti }
+        let cart = {};
+        let activeCategory = 'semua';
+
+        // Jana URL fallback SVG ringkas sekiranya gambar internet lambat dimuat
+        function getFallbackSvg(title, emoji) {
+            const safeEmoji = emoji === 'Layered' ? '🍰' : emoji;
+            return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+                    <rect width="600" height="420" fill="#D4ECFA"/>
+                    <text x="50%" y="44%" font-size="86" text-anchor="middle" dominant-baseline="middle">${safeEmoji}</text>
+                    <text x="50%" y="66%" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1E293B" text-anchor="middle">${title}</text>
+                </svg>`
+            )}`;
+        }
+
+        // Papar senarai kad menu mengikut kategori
+        function renderMenu() {
+            const grid = document.getElementById('menuGrid');
+            const filtered = activeCategory === 'semua'
+                ? MENU_ITEMS
+                : MENU_ITEMS.filter(item => item.category === activeCategory);
+
+            grid.innerHTML = filtered.map(item => {
+                const qty = cart[item.id] || 0;
+                const fallback = getFallbackSvg(item.name, item.emoji);
+                const categoryLabel = item.category === 'kek' ? 'Kek' : 'Kuih Tradisional';
+
+                return `
+                    <article class="bg-white border border-skyBorder rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+                        <div class="relative aspect-[16/11] bg-skySoft overflow-hidden">
+                            <img
+                                src="${item.image}"
+                                alt="${item.name}"
+                                loading="lazy"
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='${fallback}';"
+                            >
+                            <span class="absolute top-3 left-3 bg-white/95 text-ink text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
+                                ${categoryLabel}
+                            </span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="flex items-start justify-between gap-2 mb-1.5">
+                                <h3 class="font-extrabold text-base sm:text-lg text-ink leading-snug">${item.name}</h3>
+                                <span class="font-extrabold text-base text-waGreen shrink-0">RM${item.price}</span>
+                            </div>
+                            <p class="text-xs font-bold text-sky-700 mb-2">${item.unit}</p>
+                            <p class="text-xs sm:text-sm text-muted leading-relaxed mb-4 flex-1">${item.desc}</p>
+
+                            ${qty === 0 ? `
+                                <button type="button" onclick="updateCart('${item.id}', 1)" class="w-full bg-skySoft hover:bg-sky-200 active:scale-[0.98] text-sky-950 font-extrabold text-sm py-3 rounded-2xl transition-all cursor-pointer">
+                                    + Tambah
+                                </button>
+                            ` : `
+                                <div class="flex items-center justify-between bg-skySoft rounded-2xl p-1.5">
+                                    <button type="button" onclick="updateCart('${item.id}', -1)" aria-label="Kurangkan ${item.name}" class="w-9 h-9 rounded-xl bg-white text-ink font-extrabold text-lg shadow-sm hover:bg-slate-50 cursor-pointer">&minus;</button>
+                                    <span class="font-extrabold text-sm text-ink">${qty} dalam troli</span>
+                                    <button type="button" onclick="updateCart('${item.id}', 1)" aria-label="Tambahkan ${item.name}" class="w-9 h-9 rounded-xl bg-waGreen text-white font-extrabold text-lg shadow-sm hover:bg-waHover cursor-pointer">+</button>
+                                </div>
+                            `}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Tukar penapis kategori
+        function filterMenu(category) {
+            activeCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-ink text-white shadow-sm transition-all cursor-pointer';
+                } else {
+                    btn.className = 'filter-btn whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-skyBorder hover:bg-sky-50 transition-all cursor-pointer';
+                }
+            });
+            renderMenu();
+        }
+
+        // Tambah atau kurangkan kuantiti dalam troli
+        function updateCart(itemId, delta) {
+            const current = cart[itemId] || 0;
+            const next = Math.max(0, current + delta);
+            if (next === 0) {
+                delete cart[itemId];
+            } else {
+                cart[itemId] = next;
+            }
+            renderMenu();
+            updateCartUI();
+        }
+
+        // Kira jumlah item dan harga keseluruhan
+        function getCartTotals() {
+            let totalItems = 0;
+            let totalPrice = 0;
+            const entries = [];
+
+            Object.keys(cart).forEach(id => {
+                const item = MENU_ITEMS.find(m => m.id === id);
+                if (item && cart[id] > 0) {
+                    const qty = cart[id];
+                    const subtotal = qty * item.price;
+                    totalItems += qty;
+                    totalPrice += subtotal;
+                    entries.push({ ...item, qty, subtotal });
+                }
+            });
+
+            return { totalItems, totalPrice, entries };
+        }
+
+        // Kemas kini lencana troli pada header, bar terapung & modal
+        function updateCartUI() {
+            const { totalItems, totalPrice, entries } = getCartTotals();
+
+            const headerBadge = document.getElementById('headerCartBadge');
+            if (totalItems > 0) {
+                headerBadge.textContent = totalItems;
+                headerBadge.classList.remove('hidden');
+            } else {
+                headerBadge.classList.add('hidden');
+            }
+
+            document.getElementById('stickyItemCount').textContent = totalItems;
+            document.getElementById('stickyTotalPrice').textContent = `RM${totalPrice}`;
+            document.getElementById('modalTotalPrice').textContent = `RM${totalPrice}`;
+
+            const modalList = document.getElementById('modalCartList');
+            if (entries.length === 0) {
+                modalList.innerHTML = `
+                    <div class="bg-sky-50 border border-dashed border-skyBorder rounded-2xl p-4 text-center text-xs sm:text-sm text-slate-600">
+                        Tiada item dipilih lagi. Anda masih boleh hantar pertanyaan terus melalui WhatsApp atau pilih menu di atas.
+                    </div>
+                `;
+            } else {
+                modalList.innerHTML = entries.map(entry => `
+                    <div class="flex items-center justify-between gap-3 bg-sky-50/70 border border-skyBorder rounded-2xl px-3.5 py-2.5">
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-ink truncate">${entry.name}</p>
+                            <p class="text-xs text-slate-600">${entry.unit} &bull; RM${entry.price} / unit</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="updateCart('${entry.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-skyBorder font-bold text-sm cursor-pointer">&minus;</button>
+                            <span class="w-5 text-center font-bold text-sm">${entry.qty}</span>
+                            <button type="button" onclick="updateCart('${entry.id}', 1)" class="w-7 h-7 rounded-lg bg-waGreen text-white font-bold text-sm cursor-pointer">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Buka / Tutup Modal Tempahan
+        function openOrderModal() {
+            updateCartUI();
+            document.getElementById('formErrorBox').classList.add('hidden');
+            document.getElementById('orderModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Tutup modal jika pengguna klik di luar kotak dialog
+        document.getElementById('orderModal').addEventListener('click', function (e) {
+            if (e.target === this) closeOrderModal();
+        });
+
+        // Sembunyi/papar pilihan kawasan mengikut kaedah terima
+        function toggleDeliveryArea() {
+            const method = document.getElementById('deliveryMethod').value;
+            const wrap = document.getElementById('areaFieldWrap');
+            if (method === 'Ambil Sendiri di Myra Alam') {
+                wrap.classList.add('hidden');
+            } else {
+                wrap.classList.remove('hidden');
+            }
+        }
+
+        // Hantar pesanan terformat ke WhatsApp
+        function submitWhatsAppOrder(event) {
+            event.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const eventDate = document.getElementById('eventDate').value;
+            const method = document.getElementById('deliveryMethod').value;
+            const area = document.getElementById('deliveryArea').value;
+            const note = document.getElementById('custNote').value.trim();
+            const errorBox = document.getElementById('formErrorBox');
+
+            if (!name || !eventDate) {
+                errorBox.textContent = 'Sila lengkapkan Nama Penuh dan Tarikh Majlis terlebih dahulu.';
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+            const { entries, totalPrice } = getCartTotals();
+
+            let messageLines = [
+                'Assalamualaikum Dapur Manis Myra,',
+                'Saya ingin membuat tempahan berikut:',
+                ''
+            ];
+
+            if (entries.length > 0) {
+                entries.forEach(item => {
+                    messageLines.push(`• ${item.name} (${item.unit}) x ${item.qty} = RM${item.subtotal}`);
+                });
+                messageLines.push('');
+                messageLines.push(`*Anggaran Jumlah:* RM${totalPrice}`);
+            } else {
+                messageLines.push('• (Belum pilih item — ingin bertanyakan menu & slot tempahan)');
+            }
+
+            messageLines.push('');
+            messageLines.push(`*Nama:* ${name}`);
+            messageLines.push(`*Tarikh Majlis:* ${eventDate}`);
+            messageLines.push(`*Pilihan Terima:* ${method}`);
+            if (method === 'Hantar ke Rumah') {
+                messageLines.push(`*Kawasan:* ${area}`);
+            }
+            if (note) {
+                messageLines.push(`*Alamat / Nota:* ${note}`);
+            }
+            messageLines.push('');
+            messageLines.push('Terima kasih!');
+
+            const phoneNumber = '60123456789';
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(messageLines.join('\n'))}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Tetapkan tarikh minimum 3 hari dari hari ini
+        window.addEventListener('DOMContentLoaded', () => {
+            const minDate = new Date();
+            minDate.setDate(minDate.getDate() + 3);
+            const isoMin = minDate.toISOString().split('T')[0];
+            const dateInput = document.getElementById('eventDate');
+            if (dateInput) {
+                dateInput.min = isoMin;
+                dateInput.value = isoMin;
+            }
+            renderMenu();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
